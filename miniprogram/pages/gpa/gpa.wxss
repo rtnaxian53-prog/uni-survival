@@ -1,0 +1,110 @@
+.kpi-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.kpi-box {
+  width: 48%;
+  background: #f8fafc;
+  border-radius: 18rpx;
+  padding: 22rpx;
+  box-sizing: border-box;
+}
+
+.kpi-val {
+  font-size: 46rpx;
+  font-weight: 800;
+  margin: 6rpx 0;
+  color: #0f172a;
+}
+
+.text-blue {
+  color: #2563eb;
+}
+
+.input-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 14rpx;
+}
+
+.input-col {
+  flex: 1;
+}
+
+.label {
+  font-size: 22rpx;
+  color: #64748b;
+  margin-bottom: 8rpx;
+}
+
+.result-banner {
+  margin-top: 20rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.result-banner.safe {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.result-banner.warn {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.result-banner.danger {
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.add-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.add-name {
+  flex: 2;
+}
+
+.add-num {
+  flex: 1;
+}
+
+.course-list {
+  margin-top: 24rpx;
+}
+
+.course-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.course-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.course-score {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2563eb;
+  margin-right: 20rpx;
+}
+
+.course-score.fail {
+  color: #e11d48;
+}
+
+.del-btn {
+  font-size: 24rpx;
+  color: #94a3b8;
+  padding: 8rpx 14rpx;
+}

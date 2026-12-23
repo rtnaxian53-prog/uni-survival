@@ -1,0 +1,74 @@
+<view class="container">
+  <view class="card">
+    <view class="row-between" style="margin-bottom: 14rpx;">
+      <view class="section-title" style="margin-bottom: 0;">粘贴课件或复习笔记</view>
+      <view class="btn-outline" bindtap="onLoadSample">载入示例</view>
+    </view>
+    <textarea
+      class="textarea"
+      maxlength="-1"
+      value="{{rawText}}"
+      bindinput="onTextInput"
+      placeholder="在此粘贴复习笔记、PPT 文字或论文段落，点击下方按钮一键提炼考点..."
+    />
+    <view class="row-between" style="margin-top: 18rpx;">
+      <text class="sub-text">已输入 {{rawText.length}} 字</text>
+      <view class="btn-primary" style="padding: 16rpx 30rpx;" bindtap="onAnalyze">一键提炼重点</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{result}}">
+    <view class="row-between" style="margin-bottom: 14rpx;">
+      <view class="section-title" style="margin-bottom: 0;">提炼结果</view>
+      <view class="btn-outline" bindtap="onCopyResult">复制考点</view>
+    </view>
+    <view class="sub-text" style="margin-bottom: 18rpx;">{{result.summary}}</view>
+
+    <view class="row wrap">
+      <view class="pill {{tab === 'keypoints' ? 'pill-active' : ''}}" bindtap="onTab" data-tab="keypoints">核心考点</view>
+      <view class="pill {{tab === 'flashcards' ? 'pill-active' : ''}}" bindtap="onTab" data-tab="flashcards">名词速记卡</view>
+      <view class="pill {{tab === 'questions' ? 'pill-active' : ''}}" bindtap="onTab" data-tab="questions">预测简答题</view>
+    </view>
+
+    <!-- Keypoints -->
+    <view wx:if="{{tab === 'keypoints'}}">
+      <view class="sec-box" wx:for="{{result.keyPoints}}" wx:key="chapter">
+        <view class="sec-title">{{item.chapter}}</view>
+        <view class="point-item" wx:for="{{item.points}}" wx:for-item="pt" wx:key="*this">• {{pt}}</view>
+      </view>
+    </view>
+
+    <!-- Flashcards -->
+    <view wx:if="{{tab === 'flashcards'}}">
+      <view
+        class="flashcard {{item.flipped ? 'flipped' : ''}}"
+        wx:for="{{result.flashcards}}"
+        wx:key="term"
+        bindtap="onFlipCard"
+        data-idx="{{index}}"
+      >
+        <view class="row-between">
+          <text class="fc-term">{{item.term}}</text>
+          <text class="sub-text">{{item.flipped ? '点击收起' : '点击背诵'}}</text>
+        </view>
+        <view class="fc-def" wx:if="{{item.flipped}}">{{item.definition}}</view>
+        <view class="fc-hint" wx:else>先默背定义，点击卡片核对答案 →</view>
+      </view>
+    </view>
+
+    <!-- Exam Questions -->
+    <view wx:if="{{tab === 'questions'}}">
+      <view
+        class="q-box"
+        wx:for="{{result.questions}}"
+        wx:key="id"
+        bindtap="onToggleQuestion"
+        data-idx="{{index}}"
+      >
+        <view class="q-title">{{index + 1}}. {{item.question}}</view>
+        <view class="q-ans" wx:if="{{item.open}}">{{item.answer}}</view>
+        <view class="fc-hint" wx:else>点击展开采分点答案</view>
+      </view>
+    </view>
+  </view>
+</view>

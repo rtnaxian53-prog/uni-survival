@@ -1,0 +1,80 @@
+<view class="container">
+  <!-- Scale Switcher -->
+  <view class="card">
+    <view class="section-title">选择高校绩点算法</view>
+    <view class="row wrap">
+      <view
+        wx:for="{{scaleList}}"
+        wx:key="id"
+        class="pill {{scaleId === item.id ? 'pill-active' : ''}}"
+        bindtap="onSelectScale"
+        data-id="{{item.id}}"
+      >
+        {{item.name}}
+      </view>
+    </view>
+
+    <!-- KPI Grid -->
+    <view class="kpi-grid">
+      <view class="kpi-box">
+        <view class="sub-text">当前总 GPA</view>
+        <view class="kpi-val text-blue">{{summary.gpa}}</view>
+        <view class="sub-text">满分 {{summary.maxGpa}}</view>
+      </view>
+      <view class="kpi-box">
+        <view class="sub-text">加权均分</view>
+        <view class="kpi-val">{{summary.weightedAvg}}</view>
+        <view class="sub-text">已修 {{summary.totalCredits}} 学分</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 期末保命分反推 -->
+  <view class="card">
+    <view class="section-title">🛡️ 期末保命分反推</view>
+    <view class="sub-text" style="margin-bottom: 18rpx;">输入平时分占比与当前平时分，算卷面最低需考多少分</view>
+    <view class="input-grid">
+      <view class="input-col">
+        <view class="label">平时占比(%)</view>
+        <input class="input" type="number" value="{{regWeight}}" bindinput="onPassInput" data-field="regWeight" />
+      </view>
+      <view class="input-col">
+        <view class="label">当前平时分</view>
+        <input class="input" type="number" value="{{regScore}}" bindinput="onPassInput" data-field="regScore" />
+      </view>
+      <view class="input-col">
+        <view class="label">目标总评</view>
+        <input class="input" type="number" value="{{targetScore}}" bindinput="onPassInput" data-field="targetScore" />
+      </view>
+    </view>
+    <view class="result-banner {{passResult.level}}">{{passResult.text}}</view>
+  </view>
+
+  <!-- Add Course -->
+  <view class="card">
+    <view class="row-between" style="margin-bottom: 16rpx;">
+      <view class="section-title" style="margin-bottom: 0;">成绩单明细</view>
+      <view class="btn-outline" bindtap="onResetDemo">恢复示例</view>
+    </view>
+
+    <view class="add-row">
+      <input class="input add-name" placeholder="课程名(如:概率论)" value="{{newName}}" bindinput="onFormInput" data-field="newName" />
+      <input class="input add-num" type="digit" placeholder="学分" value="{{newCredit}}" bindinput="onFormInput" data-field="newCredit" />
+      <input class="input add-num" type="number" placeholder="分数" value="{{newScore}}" bindinput="onFormInput" data-field="newScore" />
+    </view>
+    <view class="btn-primary" style="margin-top: 16rpx;" bindtap="onAddCourse">+ 添加课程</view>
+
+    <view class="course-list">
+      <view class="course-item" wx:for="{{courses}}" wx:key="id">
+        <view>
+          <view class="course-name">{{item.name}}</view>
+          <view class="sub-text">{{item.credit}} 学分 · 成绩 {{item.score}} 分</view>
+        </view>
+        <view class="row">
+          <text class="course-score {{item.score < 60 ? 'fail' : ''}}">{{item.score}}分</text>
+          <text class="del-btn" bindtap="onDeleteCourse" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

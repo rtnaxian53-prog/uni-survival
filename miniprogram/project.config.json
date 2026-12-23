@@ -1,0 +1,18 @@
+{
+  "description": "大学求生舱 UniSurvival — 0服务器原生微信小程序",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "appid": "touristappid",
+  "projectname": "UniSurvival-MiniProgram",
+  "condition": {}
+}

@@ -1,0 +1,122 @@
+<view class="container">
+  <!-- 10 Templates Horizontal Picker -->
+  <view class="card">
+    <view class="row-between" style="margin-bottom: 14rpx;">
+      <view class="section-title" style="margin-bottom: 0;">10 套校园简历模板（全带照片）</view>
+      <text class="badge">左右滑动</text>
+    </view>
+    <scroll-view scroll-x class="tpl-scroll">
+      <view
+        wx:for="{{templates}}"
+        wx:key="id"
+        class="tpl-chip {{selectedId === item.id ? 'tpl-chip-active' : ''}}"
+        bindtap="onSelectTpl"
+        data-id="{{item.id}}"
+      >
+        <view class="tpl-dot" style="background: {{item.accent}};"></view>
+        <view class="tpl-name">{{item.name}}</view>
+        <view class="tpl-badge">{{item.badge}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Photo Embedding Control -->
+  <view class="card photo-card">
+    <view class="row-between">
+      <view class="section-title" style="margin-bottom: 0;">🪪 嵌入个人证件照 / 头像</view>
+      <view class="btn-outline" bindtap="onTogglePhoto">{{showPhoto ? '隐藏照片' : '显示照片'}}</view>
+    </view>
+    <view class="row" style="margin-top: 18rpx; gap: 16rpx;">
+      <view class="btn-primary" style="flex: 1; padding: 16rpx;" bindtap="onChoosePhoto">从相册 / 拍照嵌入证件照</view>
+      <view class="btn-outline" bindtap="onClearPhoto">清除</view>
+    </view>
+    <view class="row" style="margin-top: 16rpx;">
+      <text class="sub-text" style="margin-right: 12rpx;">照片形状：</text>
+      <view class="pill {{photoShape === 'rect' ? 'pill-active' : ''}}" bindtap="onShape" data-shape="rect">标准一寸</view>
+      <view class="pill {{photoShape === 'rounded' ? 'pill-active' : ''}}" bindtap="onShape" data-shape="rounded">圆角</view>
+      <view class="pill {{photoShape === 'circle' ? 'pill-active' : ''}}" bindtap="onShape" data-shape="circle">圆形</view>
+    </view>
+  </view>
+
+  <!-- Live Resume Preview Card -->
+  <view class="resume-sheet">
+    <view class="resume-header" style="border-bottom-color: {{accent}};">
+      <view class="resume-header-left">
+        <view class="r-name">{{form.name}}</view>
+        <view class="r-title" style="color: {{accent}};">{{form.title}}</view>
+        <view class="r-meta">{{form.contact}}</view>
+      </view>
+      <view class="photo-slot {{photoShape}}" wx:if="{{showPhoto}}" bindtap="onChoosePhoto">
+        <image wx:if="{{photoPath}}" src="{{photoPath}}" mode="aspectFill" class="photo-img {{photoShape}}" />
+        <view wx:else class="photo-placeholder" style="background: {{accent}};">
+          <text class="ph-icon">👤</text>
+          <text class="ph-txt">点此传照</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="r-sec">
+      <view class="r-sec-title" style="color: {{accent}};">教育背景</view>
+      <view class="r-bold">{{form.school}}</view>
+      <view class="r-body">{{form.gpa}}</view>
+    </view>
+
+    <view class="r-sec">
+      <view class="r-sec-title" style="color: {{accent}};">核心经历与成果</view>
+      <view class="r-bold">{{form.expTitle}}</view>
+      <view class="r-body">{{form.expDesc}}</view>
+    </view>
+
+    <view class="r-sec">
+      <view class="r-sec-title" style="color: {{accent}};">专业技能</view>
+      <view class="r-body">{{form.skills}}</view>
+    </view>
+
+    <view class="r-sec">
+      <view class="r-sec-title" style="color: {{accent}};">荣誉奖项</view>
+      <view class="r-body">{{form.awards}}</view>
+    </view>
+  </view>
+
+  <!-- Quick Edit Form -->
+  <view class="card">
+    <view class="section-title">快速修改简历文字</view>
+    <view class="field">
+      <view class="f-label">姓名</view>
+      <input class="input" value="{{form.name}}" bindinput="onField" data-key="name" />
+    </view>
+    <view class="field">
+      <view class="f-label">求职意向 / 申请方向</view>
+      <input class="input" value="{{form.title}}" bindinput="onField" data-key="title" />
+    </view>
+    <view class="field">
+      <view class="f-label">联系方式</view>
+      <input class="input" value="{{form.contact}}" bindinput="onField" data-key="contact" />
+    </view>
+    <view class="field">
+      <view class="f-label">学校与专业</view>
+      <input class="input" value="{{form.school}}" bindinput="onField" data-key="school" />
+    </view>
+    <view class="field">
+      <view class="f-label">GPA / 排名</view>
+      <input class="input" value="{{form.gpa}}" bindinput="onField" data-key="gpa" />
+    </view>
+    <view class="field">
+      <view class="f-label">经历标题</view>
+      <input class="input" value="{{form.expTitle}}" bindinput="onField" data-key="expTitle" />
+    </view>
+    <view class="field">
+      <view class="f-label">经历成果描述（STAR）</view>
+      <textarea class="textarea" style="min-height: 120rpx;" value="{{form.expDesc}}" bindinput="onField" data-key="expDesc" />
+    </view>
+    <view class="field">
+      <view class="f-label">专业技能</view>
+      <input class="input" value="{{form.skills}}" bindinput="onField" data-key="skills" />
+    </view>
+    <view class="field">
+      <view class="f-label">荣誉奖项</view>
+      <input class="input" value="{{form.awards}}" bindinput="onField" data-key="awards" />
+    </view>
+    <view class="btn-dark" style="margin-top: 20rpx;" bindtap="onCopyResume">一键复制简历全文</view>
+  </view>
+</view>

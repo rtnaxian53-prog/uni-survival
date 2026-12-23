@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/gpa/gpa",
+    "pages/study/study",
+    "pages/resume/resume",
+    "pages/tools/tools"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#2563eb",
+    "navigationBarTitleText": "大学求生舱",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f8fafc",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#64748b",
+    "selectedColor": "#2563eb",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "求生舱"
+      },
+      {
+        "pagePath": "pages/gpa/gpa",
+        "text": "GPA测算"
+      },
+      {
+        "pagePath": "pages/study/study",
+        "text": "课件提炼"
+      },
+      {
+        "pagePath": "pages/resume/resume",
+        "text": "照片简历"
+      },
+      {
+        "pagePath": "pages/tools/tools",
+        "text": "模板工具"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

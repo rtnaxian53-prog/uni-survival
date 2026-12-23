@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- Mode Tabs -->
+  <view class="row wrap" style="margin-bottom: 12rpx;">
+    <view class="pill {{tab === 'ppt' ? 'pill-active' : ''}}" bindtap="onTab" data-tab="ppt">16套PPT模板</view>
+    <view class="pill {{tab === 'thesis' ? 'pill-active' : ''}}" bindtap="onTab" data-tab="thesis">论文与国标引用</view>
+    <view class="pill {{tab === 'caj' ? 'pill-active' : ''}}" bindtap="onTab" data-tab="caj">CAJ转PDF助手</view>
+  </view>
+
+  <!-- 16 PPT Templates -->
+  <view wx:if="{{tab === 'ppt'}}">
+    <view class="card" wx:for="{{pptList}}" wx:key="id">
+      <view class="row-between" style="margin-bottom: 10rpx;">
+        <view class="row">
+          <view class="color-bar" style="background: {{item.color}};"></view>
+          <text class="item-title">{{item.name}}</text>
+        </view>
+        <text class="badge">{{item.scene}}</text>
+      </view>
+      <view class="sub-text" style="margin-bottom: 16rpx;">结构大纲：{{item.outline}}</view>
+      <view class="btn-outline" bindtap="onCopyText" data-text="{{item.name + '\n' + item.outline}}">复制该套 PPT 演讲骨架</view>
+    </view>
+  </view>
+
+  <!-- Thesis & GB/T 7714 Reference Generator -->
+  <view wx:if="{{tab === 'thesis'}}">
+    <view class="card">
+      <view class="section-title">📚 GB/T 7714 参考文献生成器</view>
+      <view class="row wrap">
+        <view class="pill {{refType === 'J' ? 'pill-active' : ''}}" bindtap="onRefType" data-type="J">期刊 [J]</view>
+        <view class="pill {{refType === 'M' ? 'pill-active' : ''}}" bindtap="onRefType" data-type="M">专著 [M]</view>
+        <view class="pill {{refType === 'C' ? 'pill-active' : ''}}" bindtap="onRefType" data-type="C">会议 [C]</view>
+        <view class="pill {{refType === 'D' ? 'pill-active' : ''}}" bindtap="onRefType" data-type="D">学位 [D]</view>
+      </view>
+
+      <view class="field"><input class="input" placeholder="作者（逗号分隔）" value="{{refAuthor}}" bindinput="onRefInput" data-key="refAuthor" /></view>
+      <view class="field"><input class="input" placeholder="文献题名" value="{{refTitle}}" bindinput="onRefInput" data-key="refTitle" /></view>
+      <view class="field"><input class="input" placeholder="期刊 / 出版社 / 授予单位" value="{{refSource}}" bindinput="onRefInput" data-key="refSource" /></view>
+      <view class="row" style="gap: 12rpx; margin-bottom: 16rpx;">
+        <input class="input" placeholder="年份(如2025)" value="{{refYear}}" bindinput="onRefInput" data-key="refYear" />
+        <input class="input" placeholder="卷期/页码" value="{{refExtra}}" bindinput="onRefInput" data-key="refExtra" />
+      </view>
+
+      <view class="ref-preview">{{formattedRef}}</view>
+      <view class="btn-primary" style="margin-top: 16rpx;" bindtap="onCopyText" data-text="{{formattedRef}}">一键复制规范引用</view>
+    </view>
+
+    <view class="card" wx:for="{{thesisList}}" wx:key="name">
+      <view class="item-title" style="margin-bottom: 8rpx;">{{item.name}}</view>
+      <view class="sub-text" style="margin-bottom: 14rpx;">{{item.sections}}</view>
+      <view class="btn-outline" bindtap="onCopyText" data-text="{{item.name + '\n' + item.sections}}">复制论文章节结构</view>
+    </view>
+  </view>
+
+  <!-- CAJ to PDF Guide -->
+  <view wx:if="{{tab === 'caj'}}">
+    <view class="card">
+      <view class="section-title">📄 CAJ 转 PDF 零套路方案</view>
+      <view class="sub-text" style="margin-bottom: 16rpx;">
+        由于微信小程序无法直接处理超大二进制 JBIG2 图像流，推荐使用以下两种免费无广告方案：
+      </view>
+      <view class="tip-box">
+        <view class="item-title">方案一：大学求生舱电脑网页版（纯本地）</view>
+        <view class="sub-text" style="margin-top: 6rpx;">打开 GitHub 项目一键启动，拖入 .caj / .nh / .kdh 即可本地无损提取 PDF，还自带 PDF 合并与作业照片转 A4 PDF。</view>
+      </view>
+      <view class="tip-box">
+        <view class="item-title">方案二：开源命令行 caj2pdf（老版加密 CAJ）</view>
+        <view class="code-box">{{cajCmd}}</view>
+        <view class="btn-dark" style="margin-top: 14rpx;" bindtap="onCopyText" data-text="{{cajCmd}}">复制开源转换命令</view>
+      </view>
+    </view>
+  </view>
+</view>

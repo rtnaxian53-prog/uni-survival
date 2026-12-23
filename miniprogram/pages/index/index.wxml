@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="hero">
+    <view class="hero-tag">0 服务器 · 纯本地 · 免费无广告</view>
+    <view class="hero-title">欢迎来到「大学求生舱」</view>
+    <view class="hero-desc">
+      专为大学生打造的期末保命与求职工具箱：绩点挂科测算、课件考点提炼、带证件照简历、16 套无版权 PPT 大纲与国标参考文献一键生成。
+    </view>
+  </view>
+
+  <view class="section-title">核心求生模块</view>
+
+  <view class="grid">
+    <view class="module-card" bindtap="goTab" data-url="/pages/gpa/gpa">
+      <view class="row-between">
+        <text class="module-icon">📊</text>
+        <text class="badge">期末保命</text>
+      </view>
+      <view class="module-name">GPA 与挂科测算</view>
+      <view class="sub-text">4 种高校算法、期末卷面保命分反推、成绩单本地持久化</view>
+    </view>
+
+    <view class="module-card" bindtap="goTab" data-url="/pages/study/study">
+      <view class="row-between">
+        <text class="module-icon">🧠</text>
+        <text class="badge">突击复习</text>
+      </view>
+      <view class="module-name">课件 / 笔记提炼</view>
+      <view class="sub-text">一键生成核心考点、可翻面名词速记卡与预测简答题</view>
+    </view>
+
+    <view class="module-card" bindtap="goTab" data-url="/pages/resume/resume">
+      <view class="row-between">
+        <text class="module-icon">🪪</text>
+        <text class="badge">10套·含照</text>
+      </view>
+      <view class="module-name">照片简历生成器</view>
+      <view class="sub-text">支持手机相册/拍照嵌入一寸证件照，10 套校园专属模板</view>
+    </view>
+
+    <view class="module-card" bindtap="goTab" data-url="/pages/tools/tools">
+      <view class="row-between">
+        <text class="module-icon">📑</text>
+        <text class="badge">16套PPT</text>
+      </view>
+      <view class="module-name">论文 / PPT / CAJ</view>
+      <view class="sub-text">GB/T 7714 国标引用生成、16 套答辩 PPT 骨架与 CAJ 指南</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">关于本小程序</view>
+    <view class="sub-text">
+      • 100% 手机本地计算与存储，无需注册登录，保护你的成绩单与证件照隐私。\n
+      • 电脑端完整版（支持直接导出 .docx / .pptx / PDF 与本地 CAJ 转换）已开源在 GitHub：rtnaxian53-prog/uni-survival。
+    </view>
+  </view>
+</view>

@@ -1,0 +1,74 @@
+.sec-box {
+  background: #f8fafc;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.sec-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 10rpx;
+}
+
+.point-item {
+  font-size: 25rpx;
+  color: #334155;
+  line-height: 1.65;
+  margin-bottom: 6rpx;
+}
+
+.flashcard {
+  border: 1rpx solid #e2e8f0;
+  border-radius: 18rpx;
+  padding: 22rpx;
+  margin-bottom: 16rpx;
+  background: #ffffff;
+}
+
+.flashcard.flipped {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.fc-term {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.fc-def {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+.fc-hint {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #2563eb;
+}
+
+.q-box {
+  border: 1rpx solid #e2e8f0;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.q-title {
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.q-ans {
+  margin-top: 12rpx;
+  background: #ecfdf5;
+  color: #065f46;
+  padding: 16rpx;
+  border-radius: 12rpx;
+  font-size: 25rpx;
+  line-height: 1.6;
+}

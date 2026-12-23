@@ -2,6 +2,11 @@
 
 > 专为大学生打造的一站式学术与求职工具箱 —— **纯净免费、浏览器本地处理、无广告、不强制注册、不耍流氓**。
 
+### 📦 一键下载（小白傻瓜式安装版）
+- 👉 **[点击直接下载：UniSurvival-大学求生舱-一键安装版.zip](https://github.com/rtnaxian53-prog/uni-survival/raw/main/download/UniSurvival-%E5%A4%A7%E5%AD%A6%E6%B1%82%E7%94%9F%E8%88%B1-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85%E7%89%88.zip)**
+- 解压后双击 **`一键启动.bat`** 即可自动安装并打开浏览器使用！
+- 🌐 开启 GitHub Pages 后也可直接在线使用：`https://rtnaxian53-prog.github.io/uni-survival/`
+
 ## ✨ 六大核心功能
 
 1. **绩点（GPA）与挂科测算**

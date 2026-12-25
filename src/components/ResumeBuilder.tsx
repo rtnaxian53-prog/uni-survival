@@ -142,7 +142,7 @@ export const ResumeBuilder: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      <div className="no-print flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-2xl font-bold text-slate-900">大学生简历模板与在线生成器</h2>
@@ -164,7 +164,7 @@ export const ResumeBuilder: React.FC = () => {
       </div>
 
       {/* Template Gallery Selector */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+      <div className="no-print rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
             {RESUME_CATEGORIES.map((cat) => (
@@ -232,9 +232,9 @@ export const ResumeBuilder: React.FC = () => {
       </div>
 
       {/* Main Split: Editor + Live A4 Preview */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div id="resume-print-wrapper" className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left Editor */}
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5">
+        <div className="no-print space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5">
           {/* Embedded Photo Upload Panel */}
           <div className="rounded-xl border border-blue-200 bg-blue-50/40 p-3.5">
             <div className="flex items-center justify-between">

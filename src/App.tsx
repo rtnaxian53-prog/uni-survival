@@ -84,7 +84,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
+      <aside className="no-print hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
         <div className="flex items-center gap-2.5 border-b border-slate-100 px-5 py-4">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
             <GraduationCap className="h-5 w-5" />
@@ -182,7 +182,7 @@ export default function App() {
       {/* Main Content */}
       <div className="flex flex-1 flex-col">
         {/* Mobile Topbar */}
-        <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+        <header className="no-print flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
           <div className="flex items-center gap-2 font-bold text-slate-900">
             <GraduationCap className="h-5 w-5 text-blue-600" />
             大学求生舱 v1.01

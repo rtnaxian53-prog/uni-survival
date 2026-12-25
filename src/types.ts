@@ -1,8 +1,6 @@
 export type ModuleId =
   | 'dashboard'
   | 'gpa'
-  | 'study'
-  | 'caj'
   | 'thesis'
   | 'ppt'
   | 'resume';
@@ -28,7 +26,7 @@ export interface StudyResult {
   sourceStats: { chars: number; sections: number; mode: 'local' | 'ai' };
 }
 
-export type ResumeLayoutStyle = 'classic' | 'sidebar' | 'academic' | 'banner';
+export type ResumeLayoutStyle = 'classic' | 'sidebar' | 'academic' | 'banner' | 'luxury';
 export type PhotoShape = 'rect' | 'rounded' | 'circle';
 
 export interface ResumeData {

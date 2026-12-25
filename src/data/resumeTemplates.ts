@@ -1,6 +1,6 @@
 import { ResumeData, ResumeLayoutStyle } from '../types';
 
-export type ResumeCategory = '全部' | '互联网/科技' | '保研/考研' | '体制/商科' | '专业垂直/新手';
+export type ResumeCategory = '全部' | '华丽尊享' | '互联网/科技' | '保研/考研' | '体制/商科' | '专业垂直/新手';
 
 export interface ResumeTemplateMeta {
   id: string;
@@ -9,6 +9,8 @@ export interface ResumeTemplateMeta {
   badge: string;
   layout: ResumeLayoutStyle;
   accent: string;
+  gradientTo?: string;
+  goldAccent?: string;
   data: ResumeData;
 }
 
@@ -28,6 +30,7 @@ export function makeDefaultAvatarSvg(bgHex: string, label = '一寸证件照'): 
 
 export const RESUME_CATEGORIES: ResumeCategory[] = [
   '全部',
+  '华丽尊享',
   '互联网/科技',
   '保研/考研',
   '体制/商科',
@@ -35,6 +38,256 @@ export const RESUME_CATEGORIES: ResumeCategory[] = [
 ];
 
 export const RESUME_TEMPLATES: ResumeTemplateMeta[] = [
+  {
+    id: 'luxury-black-gold',
+    name: '黑金尊享 · 大厂高潜管培生',
+    category: '华丽尊享',
+    badge: '黑金渐变 · 华丽',
+    layout: 'luxury',
+    accent: '#0f172a',
+    gradientTo: '#1e293b',
+    goldAccent: '#f59e0b',
+    data: {
+      name: '陆星河',
+      title: '求职意向：战略管培生 / 商业分析高潜人才（SP 冲刺）',
+      phone: '138-8888-9999',
+      email: 'xinghe.lu@university.edu.cn',
+      location: '上海 / 北京 · 可随时到岗',
+      school: '某某大学（985 / 双一流）',
+      major: '工商管理 & 数据科学双学位 · 本科',
+      graduation: '2027 届',
+      gpa: '3.92 / 4.0（专业第 2 / 140）',
+      summary: '兼具顶层战略视野与精细化数据落地能力，曾在头部科技与咨询机构核心项目组担任主力，擅长复杂业务破局。',
+      photo: makeDefaultAvatarSvg('#b45309', '尊享形象照'),
+      showPhoto: true,
+      photoShape: 'rounded',
+      experiences: [
+        {
+          id: 'e1',
+          org: '某全球 500 强科技集团 · 战略发展部',
+          role: 'CEO 办公室战略实习生',
+          period: '2026.06 - 2026.09',
+          bullets: [
+            '独立主导 AI 终端生态竞品全景调研，输出 68 页高管决策简报，直接支撑 Q4 亿元级新业务立项。',
+            '搭建跨部门 OKR 经营看板，将周度经营复盘数据整理耗时从 2 天压缩至 1.5 小时（效率提升 85%）。',
+          ],
+        },
+      ],
+      projects: [
+        {
+          id: 'p1',
+          name: '亚太大学生商业精英挑战赛（全国总冠军）',
+          role: '队长 & 首席商业架构师',
+          period: '2026.03 - 2026.05',
+          bullets: [
+            '带领 4 人跨专业团队设计出海增长模型与财务测算方案，击败 320 支高校队伍斩获全国第一名。',
+          ],
+        },
+      ],
+      skills: '战略规划 / SQL / Python / Tableau / 财务估值建模 / 英语专八 & 雅思 8.0',
+      awards: '国家奖学金（连续两年）、宝钢优秀学生奖、亚太商赛全国总冠军',
+    },
+  },
+  {
+    id: 'luxury-royal-violet',
+    name: '星河暮紫 · 留学申请 / 外企名企',
+    category: '华丽尊享',
+    badge: '皇家暮紫 · 华丽',
+    layout: 'luxury',
+    accent: '#4c1d95',
+    gradientTo: '#7c3aed',
+    goldAccent: '#f472b6',
+    data: {
+      name: '沈清辞 · Claire Shen',
+      title: 'Target: Global Strategy / Overseas Master Application (MSc)',
+      phone: '+86 139-6666-8888',
+      email: 'claire.shen@university.edu.cn',
+      location: 'Shanghai / Hong Kong / London',
+      school: '某某大学 · 国际商学院',
+      major: '国际经济与贸易（全英班）· 本科',
+      graduation: 'Class of 2027',
+      gpa: '3.89 / 4.0（Top 3% · IELTS 8.0 · GMAT 740）',
+      summary: '中英双语母语级表达，拥有海外名校交换与跨国快消/互联网核心品牌实战背景，兼具国际化视野与卓越领导力。',
+      photo: makeDefaultAvatarSvg('#6d28d9', '国际形象照'),
+      showPhoto: true,
+      photoShape: 'circle',
+      experiences: [
+        {
+          id: 'e1',
+          org: '某欧洲顶级消费品集团 · 亚太品牌中心',
+          role: 'Brand Marketing Intern',
+          period: '2026.05 - 2026.09',
+          bullets: [
+            '协同巴黎总部与亚太 5 国团队落地秋季新品全球整合营销战役，全渠道曝光突破 1.2 亿次，ROI 达 4.6。',
+            '主导 Z 世代消费者深度访谈（N=80），提炼 3 大核心产品卖点并应用于双十一主推礼盒设计。',
+          ],
+        },
+      ],
+      projects: [
+        {
+          id: 'p1',
+          name: '伦敦政治经济学院（LSE）暑期学术交换项目',
+          role: '优秀交换生（A+ Distinction）',
+          period: '2025.07 - 2025.08',
+          bullets: [
+            '完成全英文定量计量经济学课程论文并获教授亲笔推荐信（Strong Recommendation）。',
+          ],
+        },
+      ],
+      skills: 'Bilingual (CN/EN) / Stata / R / SPSS / Bloomberg / Power BI / 跨文化沟通',
+      awards: '国家公派优秀交换生奖学金、欧莱雅校园商赛全国四强、校级十佳大学生',
+    },
+  },
+  {
+    id: 'luxury-emerald-gold',
+    name: '翡翠墨绿 · 顶级投行 / 咨询顾问',
+    category: '华丽尊享',
+    badge: '祖母绿金 · 华丽',
+    layout: 'luxury',
+    accent: '#064e3b',
+    gradientTo: '#047857',
+    goldAccent: '#fbbf24',
+    data: {
+      name: '江砚白',
+      title: '求职意向：投资银行部（IBD）/ 管理咨询顾问（MBB）',
+      phone: '137-7777-8888',
+      email: 'yanbai.jiang@university.edu.cn',
+      location: '北京 / 香港 · 通过 CFA Level II',
+      school: '某某大学 · 光华/经管学院',
+      major: '金融工程 · 本科',
+      graduation: '2027 届',
+      gpa: '3.90 / 4.0（专业前 5%）',
+      summary: '高度结果导向，具备深厚的财务尽调、并购估值建模与顶级战略咨询项目交付经验，抗压能力极强。',
+      photo: makeDefaultAvatarSvg('#047857', '精英证件照'),
+      showPhoto: true,
+      photoShape: 'rect',
+      experiences: [
+        {
+          id: 'e1',
+          org: '某头部券商投资银行部（TMT 组）',
+          role: 'IBD 暑期实习生',
+          period: '2026.06 - 2026.09',
+          bullets: [
+            '深度参与某半导体独角兽科创板 IPO 项目，独立完成 3 家核心可比公司估值模型与招股书行业章节撰写。',
+            '协助完成 40+ 份核心客户与供应商财务核查底稿，零差错通过内核质控验收。',
+          ],
+        },
+      ],
+      projects: [
+        {
+          id: 'p1',
+          name: '某新能源头部企业出海战略咨询模拟项目',
+          role: 'Project Leader',
+          period: '2026.01 - 2026.04',
+          bullets: [
+            '搭建欧洲市场进入路径与 5 年自由现金流折现模型，获 MBB 合伙人点评“具备准咨询顾问水准”。',
+          ],
+        },
+      ],
+      skills: 'DCF & LBO 估值建模 / Wind / Bloomberg / Python 量化 / CPA 过 4 科 / 雅思 7.5',
+      awards: 'CFA 全球投资分析大赛中国区冠军、国家奖学金、校级优秀毕业生',
+    },
+  },
+  {
+    id: 'luxury-crimson-art',
+    name: '落日绯红 · 艺术设计 / 品牌创意总监',
+    category: '华丽尊享',
+    badge: '绯红渐变 · 华丽',
+    layout: 'luxury',
+    accent: '#881337',
+    gradientTo: '#e11d48',
+    goldAccent: '#fde047',
+    data: {
+      name: '林栖月',
+      title: '求职意向：品牌视觉设计师 / 交互体验设计 / 创意策划',
+      phone: '139-5555-6666',
+      email: 'qiyue.lin@university.edu.cn',
+      location: '杭州 / 上海 · 作品集：zcool.com.cn/qiyue',
+      school: '某某美术学院 / 设计学院',
+      major: '视觉传达与交互设计 · 本科',
+      graduation: '2027 届',
+      gpa: '3.88 / 4.0（专业第 1）',
+      summary: '拥有极具辨识度的现代东方美学与数字交互设计功底，作品屡获红点与全国大广赛金奖，擅长从品牌调性到落地全链路输出。',
+      photo: makeDefaultAvatarSvg('#be123c', '艺术形象照'),
+      showPhoto: true,
+      photoShape: 'circle',
+      experiences: [
+        {
+          id: 'e1',
+          org: '某知名新锐美妆品牌 · 创意视觉中心',
+          role: '品牌视觉设计实习生',
+          period: '2026.05 - 2026.09',
+          bullets: [
+            '主导七夕限定礼盒全案视觉包装与 3D 动效宣发海报设计，上市 72 小时售罄 5 万套，GMV 破千万。',
+            '建立品牌 Figma 设计组件库（200+ 规范组件），将营销物料出图周期缩短 45%。',
+          ],
+        },
+      ],
+      projects: [
+        {
+          id: 'p1',
+          name: '《非遗新造》数字化互动艺术展（策展人 & 主视觉）',
+          role: '主视觉设计师',
+          period: '2025.10 - 2026.03',
+          bullets: [
+            '融合 C4D 动态字体与交互投影，展览吸引 1.8 万观众打卡，获德国红点概念设计奖（Red Dot）。',
+          ],
+        },
+      ],
+      skills: 'Figma / Cinema 4D / Blender / After Effects / Photoshop / Illustrator / AIGC 视觉工作流',
+      awards: '德国红点概念设计奖、全国大学生广告艺术大赛国家级金奖、国家奖学金',
+    },
+  },
+  {
+    id: 'luxury-aurora-ai',
+    name: '极光蔚蓝 · AI 算法 / 顶级科研科学家',
+    category: '华丽尊享',
+    badge: '极光蓝金 · 华丽',
+    layout: 'luxury',
+    accent: '#1e3a8a',
+    gradientTo: '#0284c7',
+    goldAccent: '#38bdf8',
+    data: {
+      name: '程景深',
+      title: '求职意向：大模型算法工程师 / 多模态 AI 科研实习生',
+      phone: '136-9999-8888',
+      email: 'jingshen.cheng@university.edu.cn',
+      location: '北京 / 深圳 · GitHub 2.4k+ Stars',
+      school: '某某大学 · 人工智能学院（图灵班）',
+      major: '计算机科学与技术 · 本科',
+      graduation: '2027 届',
+      gpa: '3.95 / 4.0（排名 1 / 160）',
+      summary: '专注大语言模型推理加速与多模态 Agent 架构，以第一作者在顶会发表论文，具备千卡集群训练与开源项目维护经验。',
+      photo: makeDefaultAvatarSvg('#0369a1', '科研形象照'),
+      showPhoto: true,
+      photoShape: 'rounded',
+      experiences: [
+        {
+          id: 'e1',
+          org: '某头部大模型实验室 · 基础模型研发组',
+          role: '大模型算法实习生',
+          period: '2026.04 - 2026.09',
+          bullets: [
+            '设计稀疏注意力与 KV-Cache 动态压缩策略，长文本（128K）推理吞吐提升 2.3x，显存占用降低 41%。',
+            '主导开源评测基准工具开发，GitHub 上线 2 周获 2,400+ Stars，被多篇顶会论文引用。',
+          ],
+        },
+      ],
+      projects: [
+        {
+          id: 'p1',
+          name: '多模态具身智能规划框架（NeurIPS 一作在投 / CVPR 录用）',
+          role: '第一作者',
+          period: '2025.09 - 2026.06',
+          bullets: [
+            '提出分层视觉-语言反思机制，在 4 项国际公开基准上超越现有 SOTA 平均 3.8 个百分点。',
+          ],
+        },
+      ],
+      skills: 'PyTorch / CUDA / Triton / C++ / Python / vLLM / DeepSpeed / Megatron-LM',
+      awards: 'ACM-ICPC 亚洲区域赛金牌、国家奖学金、顶会 CVPR Oral 论文第一作者',
+    },
+  },
   {
     id: 'tech-dev',
     name: '互联网大厂研发实习',

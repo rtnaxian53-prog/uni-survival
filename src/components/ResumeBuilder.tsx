@@ -29,6 +29,7 @@ const PHOTO_BG_OPTIONS = [
 ];
 
 const LAYOUT_OPTIONS: { id: ResumeLayoutStyle; label: string }[] = [
+  { id: 'luxury', label: '华丽渐变尊享' },
   { id: 'classic', label: '经典右上证件照' },
   { id: 'sidebar', label: '左侧深色侧栏' },
   { id: 'banner', label: '顶部彩色横幅' },
@@ -548,7 +549,174 @@ export const ResumeBuilder: React.FC = () => {
             id="resume-print-area"
             className="mx-auto min-h-[820px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
           >
-            {layout === 'sidebar' ? (
+            {layout === 'luxury' ? (
+              <div className="min-h-[820px] bg-white">
+                {/* Luxury Gradient Header with Decorative Gold/Accent Bar */}
+                <div
+                  className="relative overflow-hidden px-8 py-7 text-white"
+                  style={{
+                    background: `linear-gradient(135deg, ${accent} 0%, ${
+                      selectedTpl.gradientTo || accent
+                    } 100%)`,
+                  }}
+                >
+                  <div
+                    className="absolute inset-x-0 bottom-0 h-1.5"
+                    style={{ backgroundColor: selectedTpl.goldAccent || '#f59e0b' }}
+                  />
+                  <div className="relative z-10 flex items-center justify-between gap-6">
+                    <div className="flex-1">
+                      <span
+                        className="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase"
+                        style={{
+                          backgroundColor: 'rgba(255,255,255,0.16)',
+                          color: selectedTpl.goldAccent || '#fde68a',
+                        }}
+                      >
+                        CURRICULUM VITAE · 个人简历
+                      </span>
+                      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white">
+                        {data.name}
+                      </h1>
+                      <p
+                        className="mt-1 text-sm font-semibold"
+                        style={{ color: selectedTpl.goldAccent || '#fde68a' }}
+                      >
+                        {data.title}
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-white/90">
+                        <span className="rounded-md bg-white/12 px-2 py-0.5">📞 {data.phone}</span>
+                        <span className="rounded-md bg-white/12 px-2 py-0.5">✉️ {data.email}</span>
+                        <span className="rounded-md bg-white/12 px-2 py-0.5">📍 {data.location}</span>
+                      </div>
+                    </div>
+                    {renderPhoto('lg', 'ring-4 ring-white/30 border-2 border-white')}
+                  </div>
+                </div>
+
+                {/* Luxury Body */}
+                <div className="space-y-5 p-8">
+                  <div
+                    className="rounded-xl border p-4 text-xs leading-relaxed text-slate-700"
+                    style={{
+                      borderColor: `${accent}26`,
+                      backgroundColor: `${accent}08`,
+                    }}
+                  >
+                    <strong className="mr-1.5" style={{ color: accent }}>
+                      核心竞争力：
+                    </strong>
+                    {data.summary}
+                  </div>
+
+                  <section>
+                    <div className="flex items-center gap-2 border-b border-slate-200 pb-1.5">
+                      <span
+                        className="h-4 w-1.5 rounded-full"
+                        style={{ backgroundColor: selectedTpl.goldAccent || accent }}
+                      />
+                      <h3 className="text-sm font-extrabold tracking-wide" style={{ color: accent }}>
+                        教育背景 · EDUCATION
+                      </h3>
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between text-sm">
+                      <div>
+                        <strong className="text-slate-900">{data.school}</strong>
+                        <span className="mx-2 text-slate-300">|</span>
+                        <span className="font-medium text-slate-700">{data.major}</span>
+                      </div>
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                        style={{ backgroundColor: `${accent}12`, color: accent }}
+                      >
+                        {data.graduation}
+                      </span>
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-slate-600">{data.gpa}</div>
+                  </section>
+
+                  <section>
+                    <div className="flex items-center gap-2 border-b border-slate-200 pb-1.5">
+                      <span
+                        className="h-4 w-1.5 rounded-full"
+                        style={{ backgroundColor: selectedTpl.goldAccent || accent }}
+                      />
+                      <h3 className="text-sm font-extrabold tracking-wide" style={{ color: accent }}>
+                        核心经历 · EXPERIENCE
+                      </h3>
+                    </div>
+                    <div className="mt-3 space-y-3.5">
+                      {data.experiences.map((exp) => (
+                        <div key={exp.id} className="rounded-lg border border-slate-100 bg-slate-50/60 p-3.5">
+                          <div className="flex flex-wrap items-center justify-between text-sm">
+                            <div>
+                              <strong className="text-slate-900">{exp.org}</strong>
+                              <span
+                                className="ml-2 rounded px-1.5 py-0.5 text-[11px] font-semibold"
+                                style={{ backgroundColor: `${accent}14`, color: accent }}
+                              >
+                                {exp.role}
+                              </span>
+                            </div>
+                            <span className="text-xs font-medium text-slate-500">{exp.period}</span>
+                          </div>
+                          <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+                            {exp.bullets.filter(Boolean).map((b, i) => (
+                              <li key={i}>{b}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="flex items-center gap-2 border-b border-slate-200 pb-1.5">
+                      <span
+                        className="h-4 w-1.5 rounded-full"
+                        style={{ backgroundColor: selectedTpl.goldAccent || accent }}
+                      />
+                      <h3 className="text-sm font-extrabold tracking-wide" style={{ color: accent }}>
+                        代表项目与竞赛 · PROJECTS
+                      </h3>
+                    </div>
+                    <div className="mt-3 space-y-3">
+                      {data.projects.map((proj) => (
+                        <div key={proj.id}>
+                          <div className="flex flex-wrap items-center justify-between text-sm">
+                            <div>
+                              <strong className="text-slate-900">{proj.name}</strong>
+                              <span className="ml-2 text-xs text-slate-600">{proj.role}</span>
+                            </div>
+                            <span className="text-xs text-slate-500">{proj.period}</span>
+                          </div>
+                          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+                            {proj.bullets.filter(Boolean).map((b, i) => (
+                              <li key={i}>{b}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="rounded-lg border border-slate-100 bg-slate-50/70 p-3">
+                      <div className="text-xs font-extrabold" style={{ color: accent }}>
+                        专业技能 · SKILLS
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-700">{data.skills}</p>
+                    </div>
+                    <div className="rounded-lg border border-slate-100 bg-slate-50/70 p-3">
+                      <div className="text-xs font-extrabold" style={{ color: accent }}>
+                        荣誉奖项 · HONORS
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-700">{data.awards}</p>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            ) : layout === 'sidebar' ? (
               <div className="grid min-h-[820px] grid-cols-12">
                 {/* Left Colored Sidebar with Embedded Photo */}
                 <div

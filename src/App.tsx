@@ -2,10 +2,7 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   BookMarked,
-  Brain,
   Calculator,
-  FileSpreadsheet,
-  FileText,
   GraduationCap,
   LayoutDashboard,
   Menu,
@@ -16,8 +13,6 @@ import {
 } from 'lucide-react';
 import { ModuleId } from './types';
 import { GpaCalculator } from './components/GpaCalculator';
-import { StudyExtractor } from './components/StudyExtractor';
-import { CajPdfTool } from './components/CajPdfTool';
 import { ThesisTemplates } from './components/ThesisTemplates';
 import { PptTemplates } from './components/PptTemplates';
 import { ResumeBuilder } from './components/ResumeBuilder';
@@ -36,44 +31,19 @@ const NAV_ITEMS: NavItem[] = [
   {
     id: 'dashboard',
     label: '求生舱总览',
-    shortDesc: '六大核心功能一站直达',
+    shortDesc: '四大精选核心功能一站直达',
     category: '概览',
     icon: LayoutDashboard,
     accentClass: 'bg-slate-900 text-white',
   },
   {
-    id: 'gpa',
-    label: 'GPA 与挂科测算',
-    shortDesc: '多高校绩点算法、期末卷面保命分反推、保研目标 GPA 测算与挂科模拟',
-    badge: '新增',
-    category: '期末保命',
-    icon: Calculator,
-    accentClass: 'bg-blue-50 text-blue-600',
-  },
-  {
-    id: 'study',
-    label: '课件 / 长文重点提炼',
-    shortDesc: '上传 PPTX / DOCX / 笔记，一键提取核心考点、名词速记卡、预测简答题与脑图',
-    badge: '新增',
-    category: '期末保命',
-    icon: Brain,
-    accentClass: 'bg-indigo-50 text-indigo-600',
-  },
-  {
-    id: 'caj',
-    label: 'CAJ 转 PDF 工具箱',
-    shortDesc: '知网 CAJ/NH 文献本地无损提取 PDF，附带 PDF 合并与作业照片转 A4 PDF',
-    category: '论文与汇报',
-    icon: FileSpreadsheet,
-    accentClass: 'bg-emerald-50 text-emerald-600',
-  },
-  {
-    id: 'thesis',
-    label: '论文模板与国标引用',
-    shortDesc: '本科毕设、开题报告、课程论文、实验报告一键导出规范 .docx + GB/T 7714 生成器',
-    category: '论文与汇报',
-    icon: BookMarked,
-    accentClass: 'bg-teal-50 text-teal-600',
+    id: 'resume',
+    label: '简历模板与生成器',
+    shortDesc: '15 套带嵌入照片的校园与华丽尊享简历模板（5 种专业排版），支持上传本地证件照一键导出 PDF',
+    badge: '15套·含华丽版',
+    category: '求职与升学',
+    icon: UserSquare2,
+    accentClass: 'bg-rose-50 text-rose-600',
   },
   {
     id: 'ppt',
@@ -85,13 +55,20 @@ const NAV_ITEMS: NavItem[] = [
     accentClass: 'bg-amber-50 text-amber-600',
   },
   {
-    id: 'resume',
-    label: '简历模板与生成器',
-    shortDesc: '10 套带嵌入照片的校园专属简历模板（4 种专业排版），支持上传本地证件照一键导出 PDF',
-    badge: '10套·含照',
-    category: '求职与升学',
-    icon: UserSquare2,
-    accentClass: 'bg-rose-50 text-rose-600',
+    id: 'thesis',
+    label: '论文模板与国标引用',
+    shortDesc: '本科毕设、开题报告、课程论文、实验报告一键导出规范 .docx + GB/T 7714 生成器',
+    category: '论文与汇报',
+    icon: BookMarked,
+    accentClass: 'bg-teal-50 text-teal-600',
+  },
+  {
+    id: 'gpa',
+    label: 'GPA 与挂科测算',
+    shortDesc: '多高校绩点算法、期末卷面保命分反推、保研目标 GPA 测算与挂科模拟',
+    category: '期末保命',
+    icon: Calculator,
+    accentClass: 'bg-blue-50 text-blue-600',
   },
 ];
 
@@ -114,7 +91,7 @@ export default function App() {
           </div>
           <div>
             <div className="text-base font-bold tracking-tight text-slate-900">大学求生舱</div>
-            <div className="text-[11px] font-medium text-slate-400">UniSurvival v1.0</div>
+            <div className="text-[11px] font-medium text-slate-400">UniSurvival v1.01</div>
           </div>
         </div>
 
@@ -150,10 +127,10 @@ export default function App() {
           <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
             <div className="flex items-center gap-1.5 font-semibold text-slate-800">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              纯净本地 · 无广告无套路
+              v1.01 精简纯净版 · 零广告
             </div>
             <p className="mt-1 leading-relaxed text-slate-500">
-              成绩单、课件、简历与文档转换均在浏览器本地完成，不上传服务器、不强制注册。
+              聚焦最高频的简历、PPT、论文模板与 GPA 测算，100% 浏览器本地处理，不上传服务器、不强制注册。
             </p>
           </div>
         </div>
@@ -170,7 +147,7 @@ export default function App() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2 font-bold text-slate-900">
                 <GraduationCap className="h-5 w-5 text-blue-600" />
-                大学求生舱
+                大学求生舱 v1.01
               </div>
               <button
                 onClick={() => setMobileMenuOpen(false)}
@@ -208,7 +185,7 @@ export default function App() {
         <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
           <div className="flex items-center gap-2 font-bold text-slate-900">
             <GraduationCap className="h-5 w-5 text-blue-600" />
-            大学求生舱
+            大学求生舱 v1.01
           </div>
           <button
             onClick={() => setMobileMenuOpen(true)}
@@ -225,48 +202,48 @@ export default function App() {
               <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-7 text-white shadow-sm">
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-blue-50">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  专为大学生打造 · 纯净免费 · 开箱即用
+                  v1.01 精简升级版 · 新增 5 套华丽尊享简历模板 · 永久免费
                 </div>
                 <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
                   欢迎来到「大学求生舱」
                 </h1>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-blue-100">
-                  一站解决期末不挂科、课件突击复习、知网 CAJ 转换、国标论文与答辩 PPT 排版、以及实习/保研简历制作。所有文档均可在浏览器本地直接生成与导出。
+                  做减法，更纯粹！聚焦大学生最高频的 4 大刚需：15 套带证件照简历生成器（含 5 套黑金/暮紫/翡翠/绯红/极光华丽版）、16 套原创答辩 PPT 模板、国标论文排版与 GPA 挂科测算。
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2.5">
                   <button
-                    onClick={() => navigate('gpa')}
+                    onClick={() => navigate('resume')}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50"
                   >
-                    <Calculator className="h-4 w-4" />
-                    测算期末保命分
+                    <UserSquare2 className="h-4 w-4" />
+                    体验 5 套新上线华丽简历
                   </button>
                   <button
-                    onClick={() => navigate('study')}
+                    onClick={() => navigate('ppt')}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/25"
                   >
-                    <Brain className="h-4 w-4" />
-                    提炼课件核心考点
+                    <Presentation className="h-4 w-4" />
+                    下载 16 套无版权 PPT
                   </button>
                 </div>
               </div>
 
-              {/* 6 Feature Cards */}
+              {/* 4 Core Feature Cards */}
               <div>
-                <h2 className="text-lg font-bold text-slate-900">六大核心求生模块</h2>
-                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <h2 className="text-lg font-bold text-slate-900">四大核心求生模块</h2>
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {NAV_ITEMS.filter((i) => i.id !== 'dashboard').map((item) => {
                     const Icon = item.icon;
                     return (
                       <button
                         key={item.id}
                         onClick={() => navigate(item.id)}
-                        className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+                        className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
                       >
                         <div>
                           <div className="flex items-center justify-between">
                             <div
-                              className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.accentClass}`}
+                              className={`flex h-11 w-11 items-center justify-center rounded-xl ${item.accentClass}`}
                             >
                               <Icon className="h-5 w-5" />
                             </div>
@@ -302,8 +279,6 @@ export default function App() {
           )}
 
           {active === 'gpa' && <GpaCalculator />}
-          {active === 'study' && <StudyExtractor />}
-          {active === 'caj' && <CajPdfTool />}
           {active === 'thesis' && <ThesisTemplates />}
           {active === 'ppt' && <PptTemplates />}
           {active === 'resume' && <ResumeBuilder />}

@@ -3,11 +3,11 @@
 > 专为大学生打造的一站式学术与求职工具箱 —— **纯净免费、浏览器本地处理、无广告、不强制注册、不耍流氓**。
 
 ### 🌐 在线直接使用（免费托管，手机/电脑点开即用）
-- 👉 **在线网页版**：https://rtnaxian53-prog.github.io/uni-survival/
+- 👉 **在线网页版**：https://shiuxiu.github.io/uni-survival/
 
 ### 📦 一键下载（小白傻瓜式安装版）
-- 💻 **电脑网页版（双击即用）**：[点击下载 UniSurvival-大学求生舱-一键安装版.zip](https://github.com/rtnaxian53-prog/uni-survival/raw/main/download/UniSurvival-%E5%A4%A7%E5%AD%A6%E6%B1%82%E7%94%9F%E8%88%B1-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85%E7%89%88.zip)（解压后双击 `一键启动.bat`）
-- 📱 **0 服务器微信小程序源码包**：[点击下载 UniSurvival-微信小程序源码.zip](https://github.com/rtnaxian53-prog/uni-survival/raw/main/download/UniSurvival-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%BA%90%E7%A0%81.zip)
+- 💻 **电脑网页版（双击即用）**：[点击下载 UniSurvival-大学求生舱-一键安装版.zip](https://github.com/SHIUXIU/uni-survival/raw/main/download/UniSurvival-%E5%A4%A7%E5%AD%A6%E6%B1%82%E7%94%9F%E8%88%B1-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85%E7%89%88.zip)（解压后双击 `一键启动.bat`）
+- 📱 **0 服务器微信小程序源码包**：[点击下载 UniSurvival-微信小程序源码.zip](https://github.com/SHIUXIU/uni-survival/raw/main/download/UniSurvival-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%BA%90%E7%A0%81.zip)
 
 ---
 

@@ -51,7 +51,7 @@
     <view class="section-title">关于本小程序</view>
     <view class="sub-text">
       • 100% 手机本地计算与存储，无需注册登录，保护你的成绩单与证件照隐私。\n
-      • 电脑端完整版（支持直接导出 .docx / .pptx / PDF 与本地 CAJ 转换）已开源在 GitHub：rtnaxian53-prog/uni-survival。
+      • 电脑端完整版（支持直接导出 .docx / .pptx / PDF）已开源在 GitHub：SHIUXIU/uni-survival。
     </view>
   </view>
 </view>

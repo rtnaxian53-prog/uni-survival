@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
+  GITHUB_OSS_CREDITS,
   PPT_CATEGORIES,
   PPT_TEMPLATES,
   PptCategory,
@@ -155,11 +156,11 @@ export const PptTemplates: React.FC = () => {
           <div className="flex items-center gap-2">
             <h2 className="text-2xl font-bold text-slate-900">大学生场景化 PPT 模板中心</h2>
             <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-              {PPT_TEMPLATES.length} 套原创无版权
+              {PPT_TEMPLATES.length} 套原创 & 开源精选
             </span>
           </div>
           <p className="mt-1 text-sm text-slate-500">
-            全部模板由本程序纯代码原生生成，100% 无版权风险、免费商用/答辩，自动带封面、目录页与分节内容
+            升级多版式引擎（双栏图文 + KPI 数据卡片 + 时间轴 + 致谢封底），融合 GitHub presentation-template 开源社区 MIT 视觉规范并清晰标注致谢
           </p>
         </div>
         <div className="relative w-full md:w-64">
@@ -283,9 +284,26 @@ export const PptTemplates: React.FC = () => {
         <div className="lg:col-span-7">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-slate-800">
-              模板内页结构预览（共 {selected.slides.length + 2} 页，含封面与自动目录）
+              模板内页结构预览（共 {selected.slides.length + 3} 页，含封面、双列目录、多版式正文与致谢封底）
             </span>
           </div>
+          {selected.credit && (
+            <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-indigo-100 bg-indigo-50/70 px-3 py-2 text-xs text-indigo-800">
+              <span className="font-semibold">开源视觉致谢：</span>
+              <a
+                href={selected.credit.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-mono font-semibold underline hover:text-indigo-600"
+              >
+                {selected.credit.repo}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold">
+                {selected.credit.license} License
+              </span>
+            </div>
+          )}
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {selected.slides.map((s, idx) => (
               <div
@@ -293,11 +311,22 @@ export const PptTemplates: React.FC = () => {
                 className="rounded-lg border border-slate-200 p-3.5"
                 style={{ backgroundColor: `#${selected.bgColor}` }}
               >
-                <div
-                  className="text-xs font-bold"
-                  style={{ color: `#${selected.accentColor}` }}
-                >
-                  P{idx + 3} · {s.title}
+                <div className="flex items-center justify-between gap-1">
+                  <div
+                    className="text-xs font-bold"
+                    style={{ color: `#${selected.accentColor}` }}
+                  >
+                    P{idx + 3} · {s.title}
+                  </div>
+                  {s.layout && s.layout !== 'standard' && (
+                    <span className="rounded bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">
+                      {s.layout === 'metrics'
+                        ? '数据卡片'
+                        : s.layout === 'two-col'
+                        ? '双栏图文'
+                        : '时间轴'}
+                    </span>
+                  )}
                 </div>
                 <ul className="mt-2 space-y-1 text-xs text-slate-600">
                   {s.bullets.map((b, bIdx) => (
@@ -310,39 +339,42 @@ export const PptTemplates: React.FC = () => {
             ))}
           </div>
 
-          {/* Curated copyright-free external resources */}
-          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-600">
-            <div className="font-semibold text-slate-800">
-              还需要更多插画/复杂动画模板？推荐 3 个免费正规渠道（无需花冤枉钱）：
+          {/* GitHub Open-Source Credits & Attribution */}
+          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold text-slate-800">
+                GitHub 开源模板库致谢与来源标注（MIT 开源协议）
+              </span>
+              <a
+                href="https://github.com/topics/presentation-template"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-blue-600 hover:underline"
+              >
+                浏览 GitHub presentation-template 主题库
+                <ExternalLink className="h-3 w-3" />
+              </a>
             </div>
-            <div className="mt-2 flex flex-wrap gap-3">
-              <a
-                href="https://www.officeplus.cn/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-blue-600 hover:underline"
-              >
-                微软官方 OfficePLUS（大量免费）
-                <ExternalLink className="h-3 w-3" />
-              </a>
-              <a
-                href="https://www.slidescarnival.com/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-blue-600 hover:underline"
-              >
-                SlidesCarnival（CC 免费商用）
-                <ExternalLink className="h-3 w-3" />
-              </a>
-              <a
-                href="https://www.ypppt.com/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-blue-600 hover:underline"
-              >
-                优品 PPT（免费无套路下载）
-                <ExternalLink className="h-3 w-3" />
-              </a>
+            <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {GITHUB_OSS_CREDITS.map((c) => (
+                <a
+                  key={c.repo}
+                  href={c.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex flex-col rounded-lg border border-slate-200 bg-white p-2.5 transition hover:border-blue-300"
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-mono text-[11px] font-bold text-slate-800 truncate">
+                      {c.repo}
+                    </span>
+                    <span className="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                      {c.license}
+                    </span>
+                  </div>
+                  <span className="mt-1 text-[11px] text-slate-500">{c.desc}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>

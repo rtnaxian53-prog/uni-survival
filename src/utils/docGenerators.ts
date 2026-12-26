@@ -264,50 +264,137 @@ export async function generatePptxFile(
     });
   }
 
-  // 2. Agenda / Directory slide
+  // 2. Agenda / Directory slide (clean 2-column numbered cards)
   const agenda = pptx.addSlide();
   agenda.background = { color: tpl.bgColor };
-  agenda.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.12, fill: { color: tpl.accentColor } });
+  agenda.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.14, fill: { color: tpl.accentColor } });
   agenda.addText('目录 / CONTENTS', {
     x: 0.7, y: 0.45, w: 8.6, h: 0.6, fontSize: 24, bold: true, color: tpl.accentColor, fontFace: 'Microsoft YaHei',
   });
   tpl.slides.forEach((s, idx) => {
-    const y = 1.35 + idx * 0.72;
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const x = 0.7 + col * 4.45;
+    const y = 1.4 + row * 1.15;
     agenda.addShape(pptx.ShapeType.roundRect, {
-      x: 0.7, y, w: 8.6, h: 0.56, fill: { color: 'FFFFFF' }, line: { color: 'E2E8F0', pt: 1 },
+      x, y, w: 4.15, h: 0.92, fill: { color: 'FFFFFF' }, line: { color: 'E2E8F0', pt: 1 },
+    });
+    agenda.addShape(pptx.ShapeType.rect, {
+      x, y, w: 0.12, h: 0.92, fill: { color: tpl.secondaryColor },
     });
     agenda.addText(`0${idx + 1}`, {
-      x: 0.85, y, w: 0.6, h: 0.56, fontSize: 16, bold: true, color: tpl.accentColor, valign: 'middle',
+      x: x + 0.25, y: y + 0.12, w: 0.7, h: 0.68, fontSize: 22, bold: true, color: tpl.accentColor, valign: 'middle',
     });
     agenda.addText(s.title, {
-      x: 1.5, y, w: 7.5, h: 0.56, fontSize: 15, bold: true, color: tpl.textColor, valign: 'middle', fontFace: 'Microsoft YaHei',
+      x: x + 0.95, y: y + 0.12, w: 3.05, h: 0.68, fontSize: 14, bold: true, color: tpl.textColor, valign: 'middle', fontFace: 'Microsoft YaHei',
     });
   });
 
-  // 3. Content slides
+  // 3. Content slides with rich multi-layout support (two-col / metrics / timeline / standard)
+  const totalPages = tpl.slides.length + 3;
   for (let i = 0; i < tpl.slides.length; i++) {
     const s = tpl.slides[i];
     const slide = pptx.addSlide();
     slide.background = { color: tpl.bgColor };
     slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.14, fill: { color: tpl.accentColor } });
-    slide.addShape(pptx.ShapeType.rect, { x: 0.6, y: 0.52, w: 0.12, h: 0.48, fill: { color: tpl.secondaryColor } });
+    slide.addShape(pptx.ShapeType.rect, { x: 0.6, y: 0.48, w: 0.12, h: 0.48, fill: { color: tpl.secondaryColor } });
     slide.addText(s.title, {
-      x: 0.85, y: 0.45, w: 8.5, h: 0.65, fontSize: 24, bold: true, color: tpl.accentColor, fontFace: 'Microsoft YaHei',
+      x: 0.85, y: 0.42, w: 8.5, h: 0.62, fontSize: 23, bold: true, color: tpl.accentColor, fontFace: 'Microsoft YaHei',
     });
-    slide.addShape(pptx.ShapeType.roundRect, {
-      x: 0.6, y: 1.3, w: 8.8, h: 3.65, fill: { color: 'FFFFFF' }, line: { color: 'E2E8F0', pt: 1 },
-    });
-    slide.addText(
-      s.bullets.map((b) => ({ text: b, options: { bullet: true, breakLine: true } })),
-      {
-        x: 0.95, y: 1.55, w: 8.1, h: 3.15, fontSize: 17, color: '1E293B',
-        lineSpacingMultiple: 1.5, fontFace: 'Microsoft YaHei',
-      }
-    );
-    slide.addText(`${displayTitle}  ·  ${i + 3} / ${tpl.slides.length + 2}`, {
+
+    if (s.layout === 'metrics' && s.metrics && s.metrics.length > 0) {
+      const cardW = 2.75;
+      s.metrics.slice(0, 3).forEach((m, mIdx) => {
+        const mx = 0.6 + mIdx * 3.02;
+        slide.addShape(pptx.ShapeType.roundRect, {
+          x: mx, y: 1.35, w: cardW, h: 2.1, fill: { color: 'FFFFFF' }, line: { color: 'E2E8F0', pt: 1 },
+        });
+        slide.addShape(pptx.ShapeType.rect, {
+          x: mx, y: 1.35, w: cardW, h: 0.1, fill: { color: mIdx === 1 ? tpl.secondaryColor : tpl.accentColor },
+        });
+        slide.addText(m.value, {
+          x: mx + 0.15, y: 1.7, w: cardW - 0.3, h: 0.85, fontSize: 32, bold: true, color: tpl.accentColor, align: 'center', fontFace: 'Microsoft YaHei',
+        });
+        slide.addText(m.label, {
+          x: mx + 0.15, y: 2.65, w: cardW - 0.3, h: 0.55, fontSize: 13, color: '475569', align: 'center', fontFace: 'Microsoft YaHei',
+        });
+      });
+      slide.addShape(pptx.ShapeType.roundRect, {
+        x: 0.6, y: 3.72, w: 8.8, h: 1.15, fill: { color: 'FFFFFF' }, line: { color: 'E2E8F0', pt: 1 },
+      });
+      slide.addText(s.bullets.join('\n'), {
+        x: 0.85, y: 3.88, w: 8.3, h: 0.85, fontSize: 15, color: '1E293B', valign: 'middle', fontFace: 'Microsoft YaHei',
+      });
+    } else if (s.layout === 'two-col') {
+      slide.addShape(pptx.ShapeType.roundRect, {
+        x: 0.6, y: 1.3, w: 4.95, h: 3.6, fill: { color: 'FFFFFF' }, line: { color: 'E2E8F0', pt: 1 },
+      });
+      slide.addText(
+        s.bullets.map((b) => ({ text: b, options: { bullet: true, breakLine: true } })),
+        {
+          x: 0.85, y: 1.55, w: 4.45, h: 3.1, fontSize: 15, color: '1E293B',
+          lineSpacingMultiple: 1.5, fontFace: 'Microsoft YaHei',
+        }
+      );
+      slide.addShape(pptx.ShapeType.roundRect, {
+        x: 5.8, y: 1.3, w: 3.6, h: 3.6, fill: { color: 'F1F5F9' }, line: { color: tpl.secondaryColor, pt: 1.5, dashType: 'dash' },
+      });
+      slide.addText(s.visualHint || '图表 / 架构图 / 实验截图占位区\n（在 PowerPoint 中直接拖入图片）', {
+        x: 6.0, y: 2.45, w: 3.2, h: 1.3, fontSize: 13, color: '64748B', align: 'center', valign: 'middle', fontFace: 'Microsoft YaHei',
+      });
+    } else if (s.layout === 'timeline') {
+      slide.addShape(pptx.ShapeType.rect, {
+        x: 0.9, y: 2.35, w: 8.2, h: 0.06, fill: { color: tpl.secondaryColor },
+      });
+      const count = Math.min(s.bullets.length, 4);
+      const stepW = 8.8 / Math.max(count, 1);
+      s.bullets.slice(0, 4).forEach((b, bIdx) => {
+        const bx = 0.6 + bIdx * stepW;
+        slide.addShape(pptx.ShapeType.ellipse, {
+          x: bx + stepW / 2 - 0.22, y: 2.16, w: 0.44, h: 0.44, fill: { color: tpl.accentColor },
+        });
+        slide.addText(`${bIdx + 1}`, {
+          x: bx + stepW / 2 - 0.22, y: 2.16, w: 0.44, h: 0.44, fontSize: 14, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle',
+        });
+        slide.addShape(pptx.ShapeType.roundRect, {
+          x: bx + 0.1, y: 2.85, w: stepW - 0.2, h: 1.9, fill: { color: 'FFFFFF' }, line: { color: 'E2E8F0', pt: 1 },
+        });
+        slide.addText(b, {
+          x: bx + 0.22, y: 3.0, w: stepW - 0.44, h: 1.6, fontSize: 13, color: '1E293B', valign: 'middle', align: 'center', fontFace: 'Microsoft YaHei',
+        });
+      });
+    } else {
+      slide.addShape(pptx.ShapeType.roundRect, {
+        x: 0.6, y: 1.3, w: 8.8, h: 3.65, fill: { color: 'FFFFFF' }, line: { color: 'E2E8F0', pt: 1 },
+      });
+      slide.addText(
+        s.bullets.map((b) => ({ text: b, options: { bullet: true, breakLine: true } })),
+        {
+          x: 0.95, y: 1.55, w: 8.1, h: 3.15, fontSize: 17, color: '1E293B',
+          lineSpacingMultiple: 1.5, fontFace: 'Microsoft YaHei',
+        }
+      );
+    }
+
+    const creditFooter = tpl.credit ? `Inspired by ${tpl.credit.repo} (${tpl.credit.license})  ·  ` : '';
+    slide.addText(`${creditFooter}${displayTitle}  ·  ${i + 3} / ${totalPages}`, {
       x: 0.6, y: 5.15, w: 8.8, h: 0.3, fontSize: 10, color: '94A3B8', align: 'right',
     });
   }
+
+  // 4. Polished Closing / Q&A slide
+  const closing = pptx.addSlide();
+  closing.background = { color: tpl.accentColor };
+  closing.addShape(pptx.ShapeType.rect, { x: 4.2, y: 1.75, w: 1.6, h: 0.08, fill: { color: tpl.secondaryColor } });
+  closing.addText('感谢聆听 · THANK YOU', {
+    x: 0.8, y: 2.05, w: 8.4, h: 0.9, fontSize: 34, bold: true, color: 'FFFFFF', align: 'center', fontFace: 'Microsoft YaHei',
+  });
+  closing.addText('敬请各位老师 / 评委批评指正   |   Q & A', {
+    x: 0.8, y: 3.05, w: 8.4, h: 0.55, fontSize: 16, color: 'E2E8F0', align: 'center', fontFace: 'Microsoft YaHei',
+  });
+  closing.addText(displayPresenter, {
+    x: 0.8, y: 4.35, w: 8.4, h: 0.4, fontSize: 13, color: 'CBD5E1', align: 'center', fontFace: 'Microsoft YaHei',
+  });
 
   await pptx.writeFile({ fileName: `${displayTitle}.pptx` });
 }

@@ -47,7 +47,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     id: 'ppt',
     label: '场景化 PPT 模板',
-    shortDesc: '16 套原创无版权模板，覆盖毕业答辩、开题/中期、数模/互联网+、组会、招新等，一键导出 .pptx',
+    shortDesc: '22 套原创与 GitHub 开源精选模板（含双栏图文、数据卡片、时间轴与致谢封底），一键导出 .pptx',
     category: '论文与汇报',
     icon: Presentation,
     accentClass: 'bg-amber-50 text-amber-600',
@@ -89,7 +89,7 @@ export default function App() {
           </div>
           <div>
             <div className="text-base font-bold tracking-tight text-slate-900">大学求生舱</div>
-            <div className="text-[11px] font-medium text-slate-400">UniSurvival v1.01</div>
+            <div className="text-[11px] font-medium text-slate-400">UniSurvival v1.02</div>
           </div>
         </div>
 
@@ -200,28 +200,28 @@ export default function App() {
               <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-7 text-white shadow-sm">
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-blue-50">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  v1.01 精简升级版 · 新增 5 套华丽尊享简历模板 · 永久免费
+                  v1.02 升级版 · 新增 6 套 GitHub 开源精选多版式 PPT 模板 · 永久免费
                 </div>
                 <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
                   欢迎来到「大学求生舱」
                 </h1>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-blue-100">
-                  做减法，更纯粹！聚焦大学生最高频的 4 大刚需：15 套带证件照简历生成器（含 5 套黑金/暮紫/翡翠/绯红/极光华丽版）、16 套原创答辩 PPT 模板、国标论文排版与 GPA 挂科测算。
+                  聚焦大学生最高频的 4 大刚需：15 套带证件照简历生成器（含 5 套华丽尊享版）、22 套原创与 GitHub 开源精选多版式 PPT 模板、国标论文排版与 GPA 挂科测算。
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2.5">
                   <button
-                    onClick={() => navigate('resume')}
+                    onClick={() => navigate('ppt')}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50"
                   >
-                    <UserSquare2 className="h-4 w-4" />
-                    体验 5 套新上线华丽简历
+                    <Presentation className="h-4 w-4" />
+                    体验 22 套多版式 PPT
                   </button>
                   <button
-                    onClick={() => navigate('ppt')}
+                    onClick={() => navigate('resume')}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/25"
                   >
-                    <Presentation className="h-4 w-4" />
-                    下载 16 套无版权 PPT
+                    <UserSquare2 className="h-4 w-4" />
+                    制作带证件照简历
                   </button>
                 </div>
               </div>

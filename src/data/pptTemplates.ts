@@ -1,14 +1,25 @@
 export type PptCategory =
   | '全部'
+  | 'GitHub开源精选'
   | '毕业答辩'
   | '开题/中期'
   | '课程汇报'
   | '学科竞赛'
-  | '竞选/社团'
   | '学术科研'
+  | '竞选/社团'
   | '求职/述职';
 
 export type PptCoverStyle = 'solid' | 'split' | 'minimal' | 'dark-tech' | 'editorial';
+export type SlideLayoutType = 'standard' | 'two-col' | 'metrics' | 'timeline';
+
+export interface PptSlideSpec {
+  title: string;
+  subtitle?: string;
+  layout?: SlideLayoutType;
+  bullets: string[];
+  metrics?: { value: string; label: string }[];
+  visualHint?: string;
+}
 
 export interface PptTemplateMeta {
   id: string;
@@ -21,11 +32,17 @@ export interface PptTemplateMeta {
   textColor: string;
   tags: string[];
   description: string;
-  slides: { title: string; subtitle?: string; bullets: string[] }[];
+  credit?: {
+    repo: string;
+    url: string;
+    license: string;
+  };
+  slides: PptSlideSpec[];
 }
 
 export const PPT_CATEGORIES: PptCategory[] = [
   '全部',
+  'GitHub开源精选',
   '毕业答辩',
   '开题/中期',
   '课程汇报',
@@ -35,7 +52,304 @@ export const PPT_CATEGORIES: PptCategory[] = [
   '求职/述职',
 ];
 
+export const GITHUB_OSS_CREDITS = [
+  {
+    name: 'Marp Slides Template (Gaia / Uncover)',
+    repo: 'codebytes/marp-slides-template',
+    url: 'https://github.com/codebytes/marp-slides-template',
+    license: 'MIT',
+    desc: '经典 Markdown 幻灯片与 Gaia / Uncover 学术视觉规范',
+  },
+  {
+    name: 'Marp Academic Slides Workflow',
+    repo: 'christophdb/marp-slides-template',
+    url: 'https://github.com/christophdb/marp-slides-template',
+    license: 'MIT',
+    desc: '极简大字报排版与自动化幻灯片视觉体系',
+  },
+  {
+    name: 'TUM Slidev Academic Template',
+    repo: 'tum-esm/slidev-template',
+    url: 'https://github.com/tum-esm/slidev-template',
+    license: 'MIT',
+    desc: '慕尼黑工业大学（TUM）学术蓝科研演示框架',
+  },
+  {
+    name: 'Slidev Core & Seriph Theme',
+    repo: 'slidevjs/slidev',
+    url: 'https://github.com/slidevjs/slidev',
+    license: 'MIT',
+    desc: '现代开发者与高校科研演示排版美学',
+  },
+  {
+    name: 'AIMI-Lab University Marp Template',
+    repo: 'aimi-lab/marp_slides_template',
+    url: 'https://github.com/aimi-lab/marp_slides_template',
+    license: 'MIT',
+    desc: '瑞士伯尔尼大学实验室医学与人工智能学术模板风格',
+  },
+  {
+    name: 'Slidev Templates Registry (Frankfurt)',
+    repo: 'iridite/slidev-templates',
+    url: 'https://github.com/iridite/slidev-templates',
+    license: 'MIT',
+    desc: '经典 Beamer Frankfurt 顶部导航栏学术答辩结构',
+  },
+];
+
 export const PPT_TEMPLATES: PptTemplateMeta[] = [
+  {
+    id: 'oss-marp-gaia',
+    name: 'Marp Gaia 暖沙学术风 · 论文答辩',
+    scene: 'GitHub开源精选',
+    coverStyle: 'editorial',
+    accentColor: '1F2937',
+    secondaryColor: 'D97706',
+    bgColor: 'FFFBEB',
+    textColor: '111827',
+    tags: ['MIT开源致谢', '高对比暖沙'],
+    description: '致敬 GitHub 高星 Marp Gaia 视觉体系：暖米底色配琥珀金饰条，含双栏架构页、数据指标页与时间轴页。',
+    credit: {
+      repo: 'codebytes/marp-slides-template',
+      url: 'https://github.com/codebytes/marp-slides-template',
+      license: 'MIT',
+    },
+    slides: [
+      {
+        title: '01 研究背景与核心问题',
+        layout: 'two-col',
+        visualHint: '建议在此插入：研究背景趋势图 / 痛点对比示意图',
+        bullets: ['行业/学科当前面临的核心技术瓶颈', '现有主流方案的 3 个关键局限性', '本文提出的新思路与研究边界界定'],
+      },
+      {
+        title: '02 核心方法与系统架构',
+        layout: 'two-col',
+        visualHint: '建议在此插入：总体系统架构图 / 模型网络结构图',
+        bullets: ['总体架构分层设计与数据流向', '核心模块创新点与数学公式推导', '复杂度分析与工程落地可行性'],
+      },
+      {
+        title: '03 核心实验量化成果',
+        layout: 'metrics',
+        metrics: [
+          { value: '96.4%', label: '核心任务准确率 (+4.2%)' },
+          { value: '2.3x', label: '推理/处理速度提升' },
+          { value: '12,000+', label: '真实测试样本规模' },
+        ],
+        bullets: ['在 3 个公开基准数据集上全面超越 Baseline，消融实验验证各模块均正向有效。'],
+      },
+      {
+        title: '04 工作里程碑与未来展望',
+        layout: 'timeline',
+        bullets: ['阶段一：文献调研与数据集清洗构建', '阶段二：核心算法实现与多轮消融实验', '阶段三：论文定稿、开源代码与答辩总结'],
+      },
+    ],
+  },
+  {
+    id: 'oss-tum-blue',
+    name: 'TUM 慕尼黑工大蓝 · 顶级理工科研',
+    scene: 'GitHub开源精选',
+    coverStyle: 'split',
+    accentColor: '0065BD',
+    secondaryColor: '64A0C8',
+    bgColor: 'F8FAFC',
+    textColor: '0F172A',
+    tags: ['MIT开源致谢', 'TUM科研蓝'],
+    description: '致敬慕尼黑工业大学开源 Slidev 模板配色（TUM Blue #0065BD），极适合工科/计算机/机械/电子答辩与组会。',
+    credit: {
+      repo: 'tum-esm/slidev-template',
+      url: 'https://github.com/tum-esm/slidev-template',
+      license: 'MIT',
+    },
+    slides: [
+      {
+        title: '01 Motivation & Research Gap',
+        layout: 'two-col',
+        visualHint: 'Insert Figure 1: Problem Formulation / Motivation',
+        bullets: ['Why current state-of-the-art methods struggle in real-world scenarios', 'Core hypothesis and theoretical foundation of our work', 'Key contributions summarized in 3 concise takeaways'],
+      },
+      {
+        title: '02 Methodology & Architecture',
+        layout: 'two-col',
+        visualHint: 'Insert Figure 2: Pipeline / System Overview Diagram',
+        bullets: ['End-to-end architecture design and modular breakdown', 'Key optimization objective and algorithmic novelty', 'Implementation details & reproducibility setup'],
+      },
+      {
+        title: '03 Benchmark & Evaluation Metrics',
+        layout: 'metrics',
+        metrics: [
+          { value: '0.942', label: 'F1-Score (SOTA)' },
+          { value: '-38%', label: 'Memory Footprint' },
+          { value: '18 ms', label: 'Avg Inference Latency' },
+        ],
+        bullets: ['Evaluated across 4 standard benchmarks with statistical significance (p < 0.01).'],
+      },
+      {
+        title: '04 Conclusion & Roadmap',
+        layout: 'timeline',
+        bullets: ['Completed: Core model verification & thesis draft', 'Ongoing: Open-source code release & documentation', 'Future: Cross-domain generalization & hardware deployment'],
+      },
+    ],
+  },
+  {
+    id: 'oss-slidev-seriph',
+    name: 'Slidev Seriph 杂志衬线 · 高级学术汇报',
+    scene: 'GitHub开源精选',
+    coverStyle: 'minimal',
+    accentColor: '1E293B',
+    secondaryColor: '0EA5E9',
+    bgColor: 'FFFFFF',
+    textColor: '0F172A',
+    tags: ['MIT开源致谢', '极简画廊'],
+    description: '致敬 Slidev 官方 Seriph 主题美学：超高留白、呼吸感强，自带双栏图文区与指标亮点卡片。',
+    credit: {
+      repo: 'slidevjs/slidev',
+      url: 'https://github.com/slidevjs/slidev',
+      license: 'MIT',
+    },
+    slides: [
+      {
+        title: '01 背景洞察与核心命题',
+        layout: 'two-col',
+        visualHint: '视觉区：放置一张高质感背景配图或核心概念模型',
+        bullets: ['用一句话抛出整个汇报最核心的观点', '用 2~3 组事实数据支撑问题紧迫性', '清晰界定本次汇报的讨论范围'],
+      },
+      {
+        title: '02 核心成果数据一览',
+        layout: 'metrics',
+        metrics: [
+          { value: '3 大', label: '核心理论/方法突破' },
+          { value: '85%', label: '关键流程效率提升' },
+          { value: '100%', label: '实验可复现验证' },
+        ],
+        bullets: ['相比传统方案在准确性、稳定性与用户体验上均有显著提升。'],
+      },
+      {
+        title: '03 实施路径与阶段成果',
+        layout: 'timeline',
+        bullets: ['第一阶段：问题定义与基线复现', '第二阶段：方案迭代与用户/实验验证', '第三阶段：成果沉淀与总结推广'],
+      },
+    ],
+  },
+  {
+    id: 'oss-marp-uncover',
+    name: 'Marp Uncover 极简大字报 · 演讲/路演',
+    scene: 'GitHub开源精选',
+    coverStyle: 'dark-tech',
+    accentColor: '0F172A',
+    secondaryColor: '38BDF8',
+    bgColor: 'F8FAFC',
+    textColor: '0F172A',
+    tags: ['MIT开源致谢', '发布会风'],
+    description: '致敬 Marp Uncover 主题：大字号强视觉冲击力，适合 TED 式课堂演讲、产品发布会与大赛总决赛路演。',
+    credit: {
+      repo: 'christophdb/marp-slides-template',
+      url: 'https://github.com/christophdb/marp-slides-template',
+      license: 'MIT',
+    },
+    slides: [
+      {
+        title: '01 痛点直击：为什么非做不可？',
+        layout: 'two-col',
+        visualHint: '建议放：真实用户吐槽截图 / 现场痛点实拍图',
+        bullets: ['目标人群每天都在经历的高频痛点', '现有替代方案的 3 个致命短板', '我们的破局切入点：更轻、更快、零门槛'],
+      },
+      {
+        title: '02 核心产品力与增长数据',
+        layout: 'metrics',
+        metrics: [
+          { value: '10,000+', label: '首批种子覆盖人群' },
+          { value: '98.5%', label: '内测用户满意度' },
+          { value: '0 元', label: '学生基础版使用成本' },
+        ],
+        bullets: ['已跑通完整产品闭环，具备极强的校园自传播与口碑裂变能力。'],
+      },
+      {
+        title: '03 未来 12 个月演进路线',
+        layout: 'timeline',
+        bullets: ['Q1：打磨核心 MVP 并完成校园种子试点', 'Q2：扩展全场景模板生态与多端协同', 'Q3：推进高校社团合作与大赛商业化落地'],
+      },
+    ],
+  },
+  {
+    id: 'oss-aimi-swiss',
+    name: 'AIMI-Lab 瑞士实验室红白 · 医学/AI科研',
+    scene: 'GitHub开源精选',
+    coverStyle: 'split',
+    accentColor: 'B91C1C',
+    secondaryColor: '1E293B',
+    bgColor: 'FFFFFF',
+    textColor: '111827',
+    tags: ['MIT开源致谢', '瑞士极简红'],
+    description: '致敬伯尔尼大学 AIMI-Lab 开源科研模板：经典瑞士红白几何配色，适合医学影像、生信、AI 顶会 Oral 汇报。',
+    credit: {
+      repo: 'aimi-lab/marp_slides_template',
+      url: 'https://github.com/aimi-lab/marp_slides_template',
+      license: 'MIT',
+    },
+    slides: [
+      {
+        title: '01 Clinical / Scientific Background',
+        layout: 'two-col',
+        visualHint: 'Insert Clinical / Experimental Dataset Sample Image',
+        bullets: ['Clinical significance and real-world diagnostic challenge', 'Dataset cohort overview and annotation protocol', 'Primary research hypothesis'],
+      },
+      {
+        title: '02 Quantitative Validation Results',
+        layout: 'metrics',
+        metrics: [
+          { value: '0.968', label: 'AUROC Score' },
+          { value: '94.1%', label: 'Sensitivity' },
+          { value: 'N = 2,450', label: 'Multi-Center Cohort' },
+        ],
+        bullets: ['External validation confirms strong robustness across multi-center cohorts.'],
+      },
+      {
+        title: '03 Study Timeline & Translational Impact',
+        layout: 'timeline',
+        bullets: ['Phase 1: Retrospective cohort curation & preprocessing', 'Phase 2: Model development & cross-validation', 'Phase 3: External validation & manuscript submission'],
+      },
+    ],
+  },
+  {
+    id: 'oss-beamer-frankfurt',
+    name: 'Beamer Frankfurt 经典顶栏 · 硕士/博士答辩',
+    scene: 'GitHub开源精选',
+    coverStyle: 'solid',
+    accentColor: '1E3A5F',
+    secondaryColor: '2563EB',
+    bgColor: 'F8FAFC',
+    textColor: '0F172A',
+    tags: ['MIT开源致谢', 'Beamer经典'],
+    description: '致敬经典 LaTeX Beamer Frankfurt 顶栏导航风格，严谨克制，深受高校理工/经管硕博导师青睐。',
+    credit: {
+      repo: 'iridite/slidev-templates',
+      url: 'https://github.com/iridite/slidev-templates',
+      license: 'MIT',
+    },
+    slides: [
+      {
+        title: '1. Introduction & Preliminaries',
+        layout: 'two-col',
+        visualHint: '建议放：核心数学符号表 / 问题形式化定义框',
+        bullets: ['Formal problem statement and notation definitions', 'Summary of related literature and theoretical gaps', 'Main theorem / contribution preview'],
+      },
+      {
+        title: '2. Main Results & Empirical Analysis',
+        layout: 'metrics',
+        metrics: [
+          { value: 'O(n log n)', label: 'Time Complexity' },
+          { value: '+5.8%', label: 'Accuracy Gain' },
+          { value: '4 篇', label: '相关成果/专利支撑' },
+        ],
+        bullets: ['Theoretical error bounds align closely with large-scale empirical experiments.'],
+      },
+      {
+        title: '3. Research Progression & Summary',
+        layout: 'timeline',
+        bullets: ['Chap 1-2: Literature foundation & theoretical modeling', 'Chap 3-4: Algorithm design & empirical validation', 'Chap 5: Conclusions, limitations & future work'],
+      },
+    ],
+  },
   {
     id: 'defense-navy',
     name: '学院派深蓝 · 毕业答辩通用版',
